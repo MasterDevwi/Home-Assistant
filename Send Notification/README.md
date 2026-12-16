@@ -34,7 +34,7 @@ Note: Eventually this script will migrate to use the new modern entities for sen
 
 For **HTML5** endpoints, the entity_id can be anything — the script identifies them by integration (`integration_entities('html5')`) and uses the modern `html5.send_message` action with `target.entity_id`, so naming doesn't matter.
 
-For **TVs and other notify integrations**, the entity_id IS the service name (no prefix), so naming should already match by default.
+For **TVs and other legacy notify integrations**, a notification action can exist without a corresponding `notify.*` entity. Set `send_to` to the action name without `notify.` (for example, `livingroom_tv` for `notify.livingroom_tv`). When `expand()` returns no entities, the script preserves that action name for direct dispatch instead of filtering it out with an entity-state check.
 
 ### Creating notify groups
 
@@ -42,13 +42,13 @@ The recommended path is **UI group helpers**:
 
 1. Settings → Devices & Services → Helpers → Create Helper → **Group** → **Notify group**.
 2. Name it (e.g. `Family`) — the resulting entity will be `notify.family`.
-3. Add the member `notify.*` entities (mobile_app entities, HTML5 endpoints, TV notify entities — mix and match freely).
+3. Add the member `notify.*` entities (mobile_app entities, HTML5 endpoints, and any other integration that provides notify entities). Service-only TV targets cannot be added to an entity group; call them directly or use a legacy YAML notify group.
 
-The script uses `expand()` on the chosen group, so any combination of mobile, web, and TV targets in one group works correctly — each member is dispatched via the right action automatically.
+The script uses `expand()` on the chosen entity group, so mixed mobile and web members are dispatched via the right action automatically.
 
 Unavailable members are skipped before dispatch. A stale browser, phone, or other notify entity therefore won't prevent notifications from reaching the available members of the same group. A direct call whose only target is unavailable completes without sending anything.
 
-(YAML notify groups in `configuration.yaml` also work; they expand the same way.)
+(Legacy YAML notify groups in `configuration.yaml` also work, but are called through their registered `notify.<group>` action rather than expanded into entities. Their member delivery is handled by the group integration.)
 
 ### Other things worth knowing
 
