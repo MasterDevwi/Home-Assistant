@@ -5,14 +5,16 @@ blueprint:
   name: "Inovelli Blue Series Switches (ZHA)"
   description: Create automations for the Inovelli Blue switches using ZHA.
   domain: automation
+  source_url: https://github.com/MasterDevwi/Home-Assistant/blob/main/Inovelli/Handling%20switch%20button%20presses/inovelli-blue-series-switch-zha.yaml
   input:
     inovelli_switch:
       name: Inovelli Blue switch
       description: "List of available Inovelli Blue switches."
       selector:
         device:
-          integration: zha
-          manufacturer: Inovelli
+          filter:
+            - integration: zha
+              manufacturer: Inovelli
     ## Pressed Once
     button_1:
       name: Down paddle pressed
@@ -146,7 +148,7 @@ blueprint:
       default: []
       selector:
         action:
-mode: single
+mode: queued
 max_exceeded: silent
 variables:
   device_id: !input "inovelli_switch"

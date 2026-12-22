@@ -1,6 +1,13 @@
 # Blueprints for handling switch button presses
 Please see the blueprints above for Inovelli Blue and Red series switches. Blueprints support all Blue and Red Series switches, although I have not personally tested all of the Red models. Blue Series blueprint is only compatible with ZHA.
 
+## Blue Series updates and behavior
+Import or re-import the [Blue Series blueprint](./inovelli-blue-series-switch-zha.yaml) from this repository to receive updates. The device selector supports Inovelli devices on ZHA without restricting the model.
+
+Button actions run in queued mode, independently for each automation. A new press waits for an earlier action to finish instead of being ignored. Long waits or directly called scripts can therefore delay subsequent button actions on the same automation. Home Assistant's default limit of 10 active and queued runs applies.
+
+Existing `inovelli_switch` and `button_*` input names are unchanged, so existing button assignments can be retained when moving from the original VZM31-SN blueprint.
+
 ## Confirmed supported models
 ### Blue Series (ZHA)
 * Dimmer (VZM31-SN)
